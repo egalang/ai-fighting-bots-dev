@@ -1,0 +1,28 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-fighting-bots-dev
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    init: true
+    ports:
+      - "5173:5173"   # Vite
+      - "8000:8000"   # FastAPI
+    volumes:
+      - ./workspace:/workspace
+      - ./data:/workspace/backend/data
+      - node_modules:/workspace/frontend/node_modules
+      - python_venv:/opt/venv
+    environment:
+      DATABASE_URL: sqlite:///./data/fighting_bots.db
+      TZ: Asia/Manila
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: ["/usr/local/bin/dev-entrypoint.sh"]
+
+volumes:
+  node_modules:
+  python_venv:

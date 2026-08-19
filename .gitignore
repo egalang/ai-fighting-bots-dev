@@ -1,0 +1,6 @@
+workspace/frontend/node_modules/
+workspace/frontend/dist/
+workspace/backend/.pytest_cache/
+workspace/backend/**/__pycache__/
+*.pyc
+.env
